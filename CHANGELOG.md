@@ -29,6 +29,11 @@ Types of changes:
   `publish-release.yaml` re-publishes a given tag on dispatch. Tag and Release are no longer created on the unmerged bump
   branch, and a failed run no longer deletes tags.
 
+### Fixed
+
+- The floating `v<major>` tag moves only when the release tag is the highest `vMAJOR.Y.Z` tag, in both
+  `tag-release` and `publish-release`. Re-publishing an older tag used to move it backward (since #54)
+
 ### Security
 
 - Pinned every remaining `uses:` ref in `.github/workflows/*` and `action.yaml` to its commit SHA (`actions/checkout@v7`, `docker/login-action@v4`, `callowayproject/bump-my-version@1.8.1`, `github/codeql-action/{init,autobuild,analyze}@v4`), required by the org's new SHA-pinning Actions policy; this also fixes the resulting `CodeQL` workflow `startup_failure`. No version changes.
