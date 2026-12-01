@@ -18,6 +18,10 @@ Types of changes:
 
 ### Changed
 
+- `make setup` runs all of its steps (`setup_python`, `setup_tool TOOL=act`, `setup_tool TOOL=gh`)
+  and then exits non-zero if any of them failed, following the polyforge host's `make setup`
+  convention. This repo is not in the host's `config/repos.conf`, so run `make setup` by hand after
+  cloning. `setup_python` installs `requirements.txt` only when that file exists
 - Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84)
 - Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars))
@@ -32,8 +36,18 @@ Types of changes:
 
 ### Fixed
 
+- `setup_python` and `setup_tool` (and so `make setup`) now fail when a step fails, for example when
+  `python3` has no venv module or a download fails. They used to exit 0, because each recipe runs as
+  one shell (`.ONESHELL`) whose status was that of its last line
 - The floating `v<major>` tag moves only when the release tag is the highest `vMAJOR.Y.Z` tag, in both
   `tag-release` and `publish-release`. Re-publishing an older tag used to move it backward (since #54)
+
+### Removed
+
+- `.devcontainer/`: the polyforge-orchestrator host devcontainer replaces per-repo devcontainers. A
+  Codespace opened on this repo alone uses GitHub's default image and runs no setup; run `make setup`
+  by hand there. Its `ACT_CONFIG=.actrc` variable is dropped: act's docs say it reads `.actrc` from
+  the directory it is run in, which for `make act` is the repo root
 
 ### Security
 
