@@ -73,6 +73,19 @@ permissions:
   pull-requests: write  # create PR (if CREATE_PR is 'true')
 ```
 
+## Development
+
+`make setup` (also the default target) prepares a local checkout:
+
+- `setup_python` creates `.venv` with `python3 -m venv`, so `python3` needs its venv module.
+- `setup_tool TOOL=act` and `setup_tool TOOL=gh` install `act` and `gh` into
+  `/home/vscode/.local/bin` from their latest GitHub release when they are not on `PATH`. This
+  needs `curl`, `jq` and `tar`.
+
+It runs every step, then exits non-zero if any of them failed. This repo is not in the polyforge
+host's `config/repos.conf`, so run `make setup` by hand after cloning. `make act` runs the
+workflows locally with the `.actrc` in the repo root.
+
 ## License
 
 [Apache-2.0](LICENSE)

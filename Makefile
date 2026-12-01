@@ -14,19 +14,26 @@ endif
 GHCR_URL := https://ghcr.io/v2/$(GH_USER_NAME)/$(IMAGE_NAME)/tags/list
 IMAGE_URL := ghcr.io/$(GH_USER_NAME)/$(IMAGE_NAME)
 
+# Entry point for the polyforge host convention: runs every step, then fails if any step failed.
 setup:
-	$(MAKE) -s setup_python
-	$(MAKE) -s setup_tool TOOL=act
-	$(MAKE) -s setup_tool TOOL=gh
+	rc=0
+	$(MAKE) -s setup_python || rc=1
+	$(MAKE) -s setup_tool TOOL=act || rc=1
+	$(MAKE) -s setup_tool TOOL=gh || rc=1
+	exit $$rc
 
 setup_python:
+	set -e
 	echo "Setting up Python ..."
 	python3 -m venv .venv
-	. .venv/bin/activate
-	pip install -r requirements.txt
-	deactivate
+	if [ -f requirements.txt ]; then
+		.venv/bin/pip install -r requirements.txt
+	else
+		echo "No requirements.txt, no Python packages to install"
+	fi
 
 setup_tool:
+	set -e
 	HOME_BIN="/home/vscode/.local/bin"
 	if [ -z "$$TOOL" ]; then
 		echo "⚠️  Usage: make setup_tool TOOL=<act|gh>"
@@ -68,7 +75,8 @@ setup_tool:
 		chmod +x $$HOME_BIN/act
 	fi
 	rm -rf $$TMP_DIR
-	echo "$$TOOL installed: $$($$TOOL --version | head -n 1)"
+	version="$$($$TOOL --version)"
+	echo "$$TOOL installed: $$version"
 
 ruff:
 	. .venv/bin/activate
