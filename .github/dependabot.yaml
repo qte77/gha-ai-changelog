@@ -5,3 +5,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # Reason: init, autobuild and analyze are one codeql-action release, and CodeQL refuses
+      # mixed versions across steps; separate PRs each fail Analyze.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
