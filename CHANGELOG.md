@@ -18,6 +18,9 @@ Types of changes:
 
 ### Changed
 
+- CodeQL `init`, `autobuild` and `analyze` move together from codeql-action v4.39.3 to v4.39.5
+  (`915412ff`). CodeQL refuses mixed versions across steps, so the three single-step Dependabot
+  bumps each failed Analyze. Dependabot now groups `github/codeql-action*` into one PR
 - `make setup` runs all of its steps (`setup_python`, `setup_tool TOOL=act`, `setup_tool TOOL=gh`)
   and then exits non-zero if any of them failed, following the polyforge host's `make setup`
   convention. This repo is not in the host's `config/repos.conf`, so run `make setup` by hand after
