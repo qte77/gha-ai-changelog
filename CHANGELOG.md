@@ -18,6 +18,8 @@ Types of changes:
 
 ### Changed
 
+- Dependabot opens version updates once a month, one PR per ecosystem, major versions included
+- `codeql.yaml` runs on pull requests and on pushes to `main`, no longer on pushes to other branches
 - CodeQL `init`, `autobuild` and `analyze` move together from codeql-action v4.39.3 to v4.39.5
   (`915412ff`). CodeQL refuses mixed versions across steps, so the three single-step Dependabot
   bumps each failed Analyze. Dependabot now groups `github/codeql-action*` into one PR
