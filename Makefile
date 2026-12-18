@@ -1,6 +1,8 @@
 
 .SILENT:
 .ONESHELL:
+# -e: stop a recipe at its first failing command. With .ONESHELL alone only the last one counts.
+.SHELLFLAGS := -ec
 
 .PHONY: setup setup_python setup_tool ruff act build_image push_image
 .DEFAULT_GOAL := setup

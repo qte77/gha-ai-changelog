@@ -41,6 +41,9 @@ Types of changes:
 
 ### Fixed
 
+- `make` recipes stop at the first failing command (`.SHELLFLAGS := -ec`). Before, `make push_image` passed
+  when the login or the push of the version tag failed, and `make build_image` passed when `docker build`
+  failed
 - `setup_python` and `setup_tool` (and so `make setup`) now fail when a step fails, for example when
   `python3` has no venv module or a download fails. They used to exit 0, because each recipe runs as
   one shell (`.ONESHELL`) whose status was that of its last line
