@@ -50,8 +50,9 @@ Types of changes:
 - The floating `v<major>` tag moves only when the release tag is the highest `vMAJOR.Y.Z` tag, in both
   `tag-release` and `publish-release`. Re-publishing an older tag used to move it backward (since #54)
 - `uv.lock` is back in step with `pyproject.toml` (`uv lock --check` passes). `requires-python =
-  ">=3.13"` (the Docker image's Python) stops the lock from following the local Python, and the
-  release workflow now relocks after each version bump (`sync_lockfile: true`) (qte77/.github#37)
+  ">=3.13"` (the floor the committed lock already had) stops the lock from following the local
+  Python, and the release workflow now relocks after each version bump (`sync_lockfile: true`)
+  (qte77/.github#37).
 
 ### Removed
 
