@@ -1,6 +1,7 @@
 [project]
 version = "1.1.0"
 name = "gha-ai-changelog"
+requires-python = ">=3.13"
 description = "Summarize PR commits into changelog entries using an OpenAI-compatible or Anthropic LLM API."
 authors = [
     {name = "qte77", email = "qte@77.gh"}
