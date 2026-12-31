@@ -18,9 +18,6 @@ Types of changes:
 
 ### Changed
 
-- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
-  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
-  compaction fire at about 100K tokens
 - Dependabot opens version updates once a month, one PR per ecosystem, major versions included
 - `codeql.yaml` runs on pull requests and on pushes to `main`, no longer on pushes to other branches
 - CodeQL `init`, `autobuild` and `analyze` move together from codeql-action v4.39.3 to v4.39.5
@@ -31,8 +28,8 @@ Types of changes:
   convention. This repo is not in the host's `config/repos.conf`, so run `make setup` by hand after
   cloning. `setup_python` installs `requirements.txt` only when that file exists
 - Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84)
-- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars))
+- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000`
+  ([env vars](https://code.claude.com/docs/en/env-vars))
 - **Breaking:** GitHub Models was retired on 2026-07-30, so the action now calls a configurable LLM provider: an OpenAI-compatible API via `API_BASE` + `AI_TOKEN`, or Anthropic via `ANTHROPIC_API_KEY` (default model `claude-sonnet-5-5`). It fails fast with a clear error if neither is set.
 - `MODEL` and `AI_TOKEN` are now optional and have no GitHub Models defaults
 - `test-action.yaml` takes free-text `api_base`/`model` inputs and reads the `AI_API_KEY`/`ANTHROPIC_API_KEY` secrets; `models: read` permission dropped
