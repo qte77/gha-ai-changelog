@@ -41,6 +41,9 @@ Types of changes:
 
 ### Fixed
 
+- `make build_image` writes `IMAGE_TAG` to `$GITHUB_OUTPUT` also when it skips the build because
+  the tag exists, so `push_image` no longer gets an empty tag (#71)
+- The default `GH_USER_NAME` is the `gh` login only; it also contained the path of `gh`
 - `make` recipes stop at the first failing command (`.SHELLFLAGS := -ec`). Before, `make push_image` passed
   when the login or the push of the version tag failed, and `make build_image` passed when `docker build`
   failed

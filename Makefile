@@ -8,7 +8,7 @@
 .DEFAULT_GOAL := setup
 
 ifndef GH_USER_NAME
-GH_USER_NAME := $(shell which gh && gh api user -q '.login')
+GH_USER_NAME := $(shell which gh >/dev/null && gh api user -q '.login')
 endif
 ifndef IMAGE_NAME
 IMAGE_NAME := bullseye-py3.13-nektos-act
@@ -140,9 +140,10 @@ build_image:
 		echo "🚧 Building image $(IMAGE_URL):$$IMAGE_TAG..."
 		docker build -t $(IMAGE_URL):$$IMAGE_TAG .
 		docker tag $(IMAGE_URL):$$IMAGE_TAG $(IMAGE_URL):latest
-		if [ -n "$$GHCR_TOKEN" ] && [ -n "$$GITHUB_OUTPUT" ]; then
-			echo "IMAGE_TAG=$$IMAGE_TAG" >> $$GITHUB_OUTPUT
-		fi
+	fi
+	# Written after a skip too: push_image needs the tag in every case.
+	if [ -n "$$GITHUB_OUTPUT" ]; then
+		echo "IMAGE_TAG=$$IMAGE_TAG" >> $$GITHUB_OUTPUT
 	fi
 
 push_image:
