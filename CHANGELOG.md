@@ -41,6 +41,9 @@ Types of changes:
 
 ### Fixed
 
+- `.claude/settings.json` names the plugin marketplace `qte77-claude-code-plugins`, the `name` in
+  qte77/claude-code-plugins' `marketplace.json`. The old name `qte77-claude-code-utils` no longer
+  resolves on a fresh machine, so `commit-helper` did not install
 - `make` recipes stop at the first failing command (`.SHELLFLAGS := -ec`). Before, `make push_image` passed
   when the login or the push of the version tag failed, and `make build_image` passed when `docker build`
   failed
