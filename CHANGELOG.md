@@ -18,6 +18,9 @@ Types of changes:
 
 ### Changed
 
+- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
+  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
+  compaction fire at about 100K tokens
 - Dependabot opens version updates once a month, one PR per ecosystem, major versions included
 - `codeql.yaml` runs on pull requests and on pushes to `main`, no longer on pushes to other branches
 - CodeQL `init`, `autobuild` and `analyze` move together from codeql-action v4.39.3 to v4.39.5
