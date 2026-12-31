@@ -28,8 +28,8 @@ Types of changes:
   convention. This repo is not in the host's `config/repos.conf`, so run `make setup` by hand after
   cloning. `setup_python` installs `requirements.txt` only when that file exists
 - Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84)
-- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars))
+- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000`
+  ([env vars](https://code.claude.com/docs/en/env-vars))
 - **Breaking:** GitHub Models was retired on 2026-07-30, so the action now calls a configurable LLM provider: an OpenAI-compatible API via `API_BASE` + `AI_TOKEN`, or Anthropic via `ANTHROPIC_API_KEY` (default model `claude-sonnet-5-5`). It fails fast with a clear error if neither is set.
 - `MODEL` and `AI_TOKEN` are now optional and have no GitHub Models defaults
 - `test-action.yaml` takes free-text `api_base`/`model` inputs and reads the `AI_API_KEY`/`ANTHROPIC_API_KEY` secrets; `models: read` permission dropped
@@ -44,6 +44,9 @@ Types of changes:
 - `make build_image` writes `IMAGE_TAG` to `$GITHUB_OUTPUT` also when it skips the build because
   the tag exists, so `push_image` no longer gets an empty tag (#71)
 - The default `GH_USER_NAME` is the `gh` login only; it also contained the path of `gh`
+- `.claude/settings.json` names the plugin marketplace `qte77-claude-code-plugins`, the `name` in
+  qte77/claude-code-plugins' `marketplace.json`. The old name `qte77-claude-code-utils` no longer
+  resolves on a fresh machine, so `commit-helper` did not install
 - `make` recipes stop at the first failing command (`.SHELLFLAGS := -ec`). Before, `make push_image` passed
   when the login or the push of the version tag failed, and `make build_image` passed when `docker build`
   failed
