@@ -86,6 +86,23 @@ It runs every step, then exits non-zero if any of them failed. This repo is not 
 host's `config/repos.conf`, so run `make setup` by hand after cloning. `make act` runs the
 workflows locally with the `.actrc` in the repo root.
 
+### Image targets
+
+- `make build_image` picks the next minor version after the highest `vX.Y.Z` tag (`v0.0.0` if there
+  is none), then builds `ghcr.io/<GH_USER_NAME>/<IMAGE_NAME>` with that tag and `latest`. It skips
+  the build if the tag already exists on GHCR or locally. This needs `docker` and `jq`, plus `curl`
+  when the `latest` image is on GHCR.
+- `make push_image` logs in to GHCR if `GHCR_TOKEN` is set, then pushes `IMAGE_TAG` and `latest`.
+  Both must exist locally.
+
+| Variable | Read by | Default and use |
+| --- | --- | --- |
+| `GH_USER_NAME` | both | Your `gh` login; GHCR namespace and login user |
+| `IMAGE_NAME` | both | `bullseye-py3.13-nektos-act` |
+| `GHCR_TOKEN` | both | None; `build_image` lists tags with it, `push_image` logs in with it |
+| `IMAGE_TAG` | `push_image` | None; the tag to push |
+| `GITHUB_OUTPUT` | `build_image` | Set by GitHub Actions; `IMAGE_TAG=<tag>` is appended to it |
+
 ## License
 
 [Apache-2.0](LICENSE)

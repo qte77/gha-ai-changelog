@@ -41,6 +41,9 @@ Types of changes:
 
 ### Fixed
 
+- `make build_image` writes `IMAGE_TAG` to `$GITHUB_OUTPUT` also when it skips the build because
+  the tag exists, so `push_image` no longer gets an empty tag (#71)
+- The default `GH_USER_NAME` is the `gh` login only; it also contained the path of `gh`
 - `.claude/settings.json` names the plugin marketplace `qte77-claude-code-plugins`, the `name` in
   qte77/claude-code-plugins' `marketplace.json`. The old name `qte77-claude-code-utils` no longer
   resolves on a fresh machine, so `commit-helper` did not install
